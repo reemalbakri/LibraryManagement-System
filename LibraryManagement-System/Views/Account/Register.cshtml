@@ -1,0 +1,134 @@
+﻿@model LibraryManagement_System.ViewModels.RegisterViewModel
+@{ ViewBag.Title = "Create Account";
+    Layout = null; }
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Create Account | The Reading Room</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link href="~/Content/Register.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="signup-container">
+
+        <div class="signup-image">
+
+            <div class="image-overlay">
+
+                <div class="library-logo">✦</div>
+
+                <h1>The Reading Room</h1>
+
+                <div class="gold-line"></div>
+
+                <p>
+                    A place where stories live forever,
+                    and every page holds a new adventure.
+                </p>
+
+                <span class="image-caption">
+                    EST. FOR THE LOVE OF BOOKS
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="signup-form-container">
+
+            <div class="form-content">
+
+                <div class="small-heading">
+                    WELCOME TO OUR LIBRARY
+                </div>
+
+                <h2>Create Your Account</h2>
+
+                <p class="form-description">
+                    Begin your literary journey with us.
+                </p>
+
+
+                @using (Html.BeginForm("Register", "Account",
+                    FormMethod.Post, new { @class = "signup-form" }))
+                {
+            @Html.AntiForgeryToken()
+            
+                    @Html.ValidationSummary(false, "", new { @class = "validation-summary" })
+
+                                            <div class="form-group">
+                                                <label>FULL NAME</label>
+
+                                                <input type="text"
+                                                       name="FullName"
+                                                       placeholder="Enter your full name"
+                                                       required />
+                                            </div>
+
+
+                                                            <div class="form-group">
+                                                                <label>EMAIL ADDRESS</label>
+
+                                                                <input type="email"
+                                                                       name="Email"
+                                                                       placeholder="Enter your email address"
+                                                                       required />
+                                                            </div>
+
+
+                                                                            <div class="form-group">
+                                                                                <label>PASSWORD</label>
+
+                                                                                <input type="password"
+                                                                                       name="Password"
+                                                                                       placeholder="Create a password"
+                                                                                       required />
+                                                                            </div>
+
+
+                                                                                            <div class="form-group">
+                                                                                                <label>CONFIRM PASSWORD</label>
+
+                                                                                                <input type="password"
+                                                                                                       name="ConfirmPassword"
+                                                                                                       placeholder="Confirm your password"
+                                                                                                       required />
+                                                                                            </div>
+
+
+                                                                                                            <button type="submit" class="signup-button">
+                                                                                                                CREATE ACCOUNT
+                                                                                                                <span>→</span>
+                                                                                                            </button>}
+
+
+                <div class="login-link">
+                    Already have an account?
+                    <a href="@Url.Action("Login", "Account")">
+                        Sign In
+                    </a>
+                </div>
+
+
+                <div class="footer-text">
+                    A WORLD OF STORIES AWAITS YOU
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

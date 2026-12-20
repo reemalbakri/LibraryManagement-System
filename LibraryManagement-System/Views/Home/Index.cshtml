@@ -1,0 +1,441 @@
+﻿
+@using System.Linq
+@using System.Collections.Generic
+@using LibraryManagement_System.Models
+
+@{ Layout = null;
+                ViewBag.Title = "Home | The Old Library";
+
+                // CART COUNT
+                var cartItems = Session["Cart"] as List<CartItem>;
+
+                var cartCount = cartItems == null
+                    ? 0
+                    : cartItems.Sum(x => x.Quantity);
+
+                // GENRES
+                var genres = new[]
+                {
+        "Romance",
+        "Mystery",
+        "Fantasy",
+        "History",
+        "Science Fiction",
+        "Adventure",
+        "Horror",
+        "Classics",
+        "Self-Development",
+        "Biography"
+    };
+
+                // BOOKS
+                var books = new[]
+                {
+        new { Genre = "Romance", Title = "Pride and Prejudice", Author = "Jane Austen", ISBN = "9780141439518", Description = "A timeless story of love, first impressions, and second chances." },
+        new { Genre = "Romance", Title = "Jane Eyre", Author = "Charlotte Brontë", ISBN = "9780141441146", Description = "A young woman's journey toward independence and belonging." },
+
+        new { Genre = "Mystery", Title = "The Adventures of Sherlock Holmes", Author = "Arthur Conan Doyle", ISBN = "9780140439083", Description = "Follow the famous detective as he solves curious mysteries." },
+        new { Genre = "Mystery", Title = "Murder on the Orient Express", Author = "Agatha Christie", ISBN = "9780062073501", Description = "A mysterious journey where every passenger has a secret." },
+
+        new { Genre = "Fantasy", Title = "The Hobbit", Author = "J.R.R. Tolkien", ISBN = "9780547928227", Description = "An unexpected adventure through a world of dragons and wonder." },
+        new { Genre = "Fantasy", Title = "Alice's Adventures in Wonderland", Author = "Lewis Carroll", ISBN = "9780141439761", Description = "A curious adventure in a wonderfully strange world." },
+
+        new { Genre = "History", Title = "The Diary of a Young Girl", Author = "Anne Frank", ISBN = "9780553296983", Description = "A moving personal account written during a difficult period in history." },
+        new { Genre = "History", Title = "Guns, Germs, and Steel", Author = "Jared Diamond", ISBN = "9780393317558", Description = "An exploration of how geography and history shaped societies." },
+
+        new { Genre = "Science Fiction", Title = "1984", Author = "George Orwell", ISBN = "9780451524935", Description = "A thought-provoking novel about power, freedom, and society." },
+        new { Genre = "Science Fiction", Title = "Dune", Author = "Frank Herbert", ISBN = "9780441172719", Description = "An epic journey across a mysterious desert planet." },
+
+        new { Genre = "Adventure", Title = "Treasure Island", Author = "Robert Louis Stevenson", ISBN = "9780141321004", Description = "A thrilling voyage filled with pirates and hidden treasure." },
+        new { Genre = "Adventure", Title = "Around the World in Eighty Days", Author = "Jules Verne", ISBN = "9780140449068", Description = "An exciting race around the world against time." },
+
+        new { Genre = "Horror", Title = "Frankenstein", Author = "Mary Shelley", ISBN = "9780486282114", Description = "A haunting tale exploring ambition and responsibility." },
+        new { Genre = "Horror", Title = "Dracula", Author = "Bram Stoker", ISBN = "9780141439846", Description = "A classic gothic story filled with mystery and suspense." },
+
+        new { Genre = "Classics", Title = "The Great Gatsby", Author = "F. Scott Fitzgerald", ISBN = "9780743273565", Description = "A portrait of dreams, wealth, and the pursuit of happiness." },
+        new { Genre = "Classics", Title = "Little Women", Author = "Louisa May Alcott", ISBN = "9780147514011", Description = "The lives, dreams, and adventures of four sisters." },
+
+        new { Genre = "Self-Development", Title = "Atomic Habits", Author = "James Clear", ISBN = "9780735211292", Description = "Practical ideas for building better habits one step at a time." },
+        new { Genre = "Self-Development", Title = "How to Win Friends and Influence People", Author = "Dale Carnegie", ISBN = "9780671027032", Description = "Classic advice on communication and relationships." },
+
+        new { Genre = "Biography", Title = "Long Walk to Freedom", Author = "Nelson Mandela", ISBN = "9780316548182", Description = "The life story and journey of Nelson Mandela." },
+        new { Genre = "Biography", Title = "Steve Jobs", Author = "Walter Isaacson", ISBN = "9781451648546", Description = "A biography exploring the life and work of Steve Jobs." }
+    }; }
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewBag.Title</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap"
+          rel="stylesheet" />
+
+    <link href="@Url.Content("~/Content/Home.css")" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="@Url.Action("Index", "Home")" class="brand">
+            <span class="brand-symbol">✦</span>
+            THE OLD LIBRARY
+        </a>
+
+        <div class="nav-links">
+            <a href="@Url.Action("Index", "Home")" class="active">Home</a>
+            <a href="#genres">Genres</a>
+            <a href="#recommendations">Books</a>
+            <a href="#about">About</a>
+            <a href="@Url.Action("Index", "Cart")">
+                Cart (@cartCount)
+            </a>
+        </div>
+
+
+
+        <div class="nav-account">
+
+            @if (Session["UserID"] != null)
+            {
+                using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "logout-form" }))
+                {
+@Html.AntiForgeryToken()
+
+                    <button type="submit" class="nav-register">
+                        Sign Out
+                    </button> }
+            }
+            else
+            {
+<a href="@Url.Action("Login", "Account")" class="nav-register">
+    Sign In
+</a>}
+
+            @if (Session["UserID"] == null)
+            {
+<a href="@Url.Action("Register", "Account")" class="nav-register">
+    Join Us
+</a>}
+
+        </div>
+
+
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <p class="hero-label">A LIBRARY OF TIMELESS STORIES</p>
+
+            <h1>
+                A World Between<br />
+                <span>the Pages.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover stories, explore new worlds, and find
+                the book that speaks to you.
+            </p>
+
+            @if (Session["UserName"] != null)
+            {
+<h2>Welcome back, @Session["UserName"]!</h2> }
+else
+{
+<h2>Welcome to The Old Library!</h2>}
+
+
+            <a href="#genres" class="hero-button">
+                EXPLORE THE COLLECTION <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="hero-decoration">
+            <span class="decoration-star">✦</span>
+            <p>OPEN A BOOK.<br />OPEN A WORLD.</p>
+            <span class="decoration-line"></span>
+        </div>
+
+    </header>
+
+
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+
+        <div>
+            <p class="section-eyebrow">FIND YOUR NEXT READ</p>
+            <h2>Looking for something?</h2>
+        </div>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text"
+                   id="bookSearch"
+                   placeholder="Search by book title or author..."
+                   onkeyup="searchBooks()" />
+        </div>
+
+    </section>
+
+
+    <!-- GENRES -->
+    <section class="genres-section" id="genres">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-eyebrow">EXPLORE THE COLLECTION</p>
+                <h2>Browse by Genre</h2>
+            </div>
+
+            <button class="clear-filter" onclick="showAllBooks()">
+                View All Books →
+            </button>
+        </div>
+
+        <div class="genre-list">
+
+            @foreach (var genre in genres)
+            {
+<button class="genre-button"
+        onclick="filterGenre('@genre')">
+
+    <span class="genre-symbol">
+        @switch (genre)
+        {
+            case "Romance":@:♡
+                break;
+            case "Mystery": @:♧
+                break;
+            case "Fantasy": @:✧
+                break;
+            case "History": @:⌛
+                break;
+            case "Science Fiction": @:☾
+                break;
+            case "Adventure": @:⚜
+                break;
+            case "Horror": @:♠
+                break;
+            case "Classics": @:❖
+                break;
+            case "Self-Development": @:✦
+                break;
+            case "Biography": @:♜
+                break;
+        }
+    </span>
+
+    <span>@genre</span>
+
+</button>   }
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOK RECOMMENDATIONS -->
+    <main class="books-section" id="recommendations">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-eyebrow">A LITTLE SOMETHING TO DISCOVER</p>
+                <h2 id="booksHeading">Explore Our Books</h2>
+            </div>
+
+            <span class="book-count">
+                @books.Length BOOKS
+            </span>
+        </div>
+
+
+        <div class="books-grid" id="booksGrid">
+
+            @foreach (var book in books)
+            {
+<article class="book-card"
+         data-genre="@book.Genre"
+         data-title="@book.Title.ToLower()"
+         data-author="@book.Author.ToLower()">
+
+    <div class="book-cover">
+
+        <img src="https://covers.openlibrary.org/b/isbn/@(book.ISBN)-L.jpg"
+             alt="@book.Title book cover"
+             loading="lazy"
+             onerror="this.src='https://placehold.co/240x350/e9dcc3/70452d?text=The+Old+Library'" />
+
+        <span class="cover-genre">@book.Genre</span>
+
+    </div>
+
+    <div class="book-information">
+
+        <h3>@book.Title</h3>
+
+        <p class="book-author">by @book.Author</p>
+
+        <p class="book-description">
+            @book.Description
+        </p>
+
+        <a href="@Url.Action("Details", "Book", new { title = book.Title })">
+            DISCOVER BOOK →
+        </a>
+        <p class="book-price">
+            @BookPricing.GetPrice(book.ISBN).ToString("0.00") JOD
+        </p>
+        @using (Html.BeginForm("Add", "Cart", FormMethod.Post))
+        {
+@Html.AntiForgeryToken()
+
+                    <input type="hidden" name="isbn" value="@book.ISBN" />
+
+                                        <button type="submit" class="add-cart-button">
+                                            ADD TO CART
+                                            <span>+</span>
+                                        </button>}
+
+    </div>
+
+</article>  }
+
+        </div>
+
+        <p id="noResults" class="no-results" style="display:none;">
+            No books found. Try another search.
+        </p>
+
+    </main>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <span class="about-star">✦</span>
+
+        <p class="section-eyebrow">OUR LITTLE CORNER OF THE WORLD</p>
+
+        <h2>Some stories never grow old.</h2>
+
+        <p>
+            The Old Library is a place for curious minds,
+            timeless literature, and readers who believe
+            that every book holds a new adventure.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">THE OLD LIBRARY</div>
+
+        <p>A quiet place for curious minds.</p>
+
+        <span>© 2026 THE OLD LIBRARY. ALL RIGHTS RESERVED.</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function filterGenre(genre) {
+
+            document.getElementById("bookSearch").value = "";
+
+            var cards = document.querySelectorAll(".book-card");
+            var visibleCount = 0;
+
+            cards.forEach(function (card) {
+
+                if (card.dataset.genre === genre) {
+                    card.style.display = "block";
+                    visibleCount++;
+                }
+                else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("booksHeading").textContent = genre + " Books";
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+            document.getElementById("recommendations").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+
+        function showAllBooks() {
+
+            var cards = document.querySelectorAll(".book-card");
+
+            cards.forEach(function (card) {
+                card.style.display = "block";
+            });
+
+            document.getElementById("bookSearch").value = "";
+            document.getElementById("booksHeading").textContent = "Explore Our Books";
+            document.getElementById("noResults").style.display = "none";
+
+        }
+
+
+        function searchBooks() {
+
+            var searchValue = document
+                .getElementById("bookSearch")
+                .value.toLowerCase()
+                .trim();
+
+            var cards = document.querySelectorAll(".book-card");
+            var visibleCount = 0;
+
+            cards.forEach(function (card) {
+
+                var title = card.dataset.title;
+                var author = card.dataset.author;
+                var genre = card.dataset.genre.toLowerCase();
+
+                if (
+                    title.includes(searchValue) ||
+                    author.includes(searchValue) ||
+                    genre.includes(searchValue)
+                ) {
+
+                    card.style.display = "block";
+                    visibleCount++;
+
+                }
+                else {
+                    card.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("booksHeading").textContent =
+                searchValue === "" ? "Explore Our Books" : "Search Results";
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+﻿@model LibraryManagement_System.Models.Book
+@{ Layout = null;
+    ViewBag.Title = Model.Title + " | The Old Library"; }
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewBag.Title</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap"
+          rel="stylesheet" />
+
+    <link href="@Url.Content("~/Content/Details.css")" rel="stylesheet" />
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="@Url.Action("Index", "Home")" class="brand">
+            ✦ THE OLD LIBRARY
+        </a>
+
+        <div class="nav-links">
+            <a href="@Url.Action("Index", "Home")">Home</a>
+            <a href="@Url.Action("Index", "Home")#genres">Genres</a>
+            <a href="@Url.Action("Index", "Home")#recommendations">Books</a>
+        </div>
+
+    </nav>
+
+
+    <main class="details-container">
+
+        <a href="@Url.Action("Index", "Home")" class="back-link">
+            ← BACK TO THE COLLECTION
+        </a>
+
+        <div class="book-details">
+
+            <div class="details-cover">
+
+                <img src="https://covers.openlibrary.org/b/isbn/@(Model.ISBN)-L.jpg"
+                     alt="@Model.Title"
+                     onerror="this.src='https://placehold.co/300x450/e9dcc3/70452d?text=The+Old+Library'" />
+
+                <span class="cover-decoration">✦</span>
+
+            </div>
+
+
+            <div class="details-information">
+
+                <p class="eyebrow">A STORY WAITING TO BE DISCOVERED</p>
+
+                <span class="genre-label">@Model.Genre</span>
+
+                <h1>@Model.Title</h1>
+
+                <p class="author">
+                    Written by <span>@Model.Author</span>
+                </p>
+
+                <div class="gold-line"></div>
+
+                <h3>About This Book</h3>
+
+                <p class="description">
+                    @Model.Description
+                </p>
+
+                <div class="availability">
+                    <span class="availability-dot"></span>
+                    @Model.Availability
+                </div>
+
+                <div class="book-actions">
+
+                    <a href="@Url.Action("Index", "Home")"
+                       class="primary-button">
+                        BACK TO BOOKS
+                    </a>
+
+                </div>
+
+                <p class="isbn">
+                    ISBN: @Model.ISBN
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <h2>THE OLD LIBRARY</h2>
+
+        <p>A quiet place for curious minds.</p>
+
+        <span>© 2026 THE OLD LIBRARY</span>
+
+    </footer>
+
+</body>
+</html>
